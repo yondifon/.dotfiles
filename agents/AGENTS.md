@@ -13,6 +13,7 @@
 
 Tools:
 
+- Treat training knowledge as a starting point, not proof. Use available tools to check the facts and current guidance that matter to the task before choosing an approach. Check the project's code and dependencies for local behavior; for changing topics such as security, libraries and APIs, consult current primary sources such as official docs and security advisories. Match the depth of research to the risk and scope. If you cannot check, say what is unverified; do not present it as current fact.
 - Find code with `oga query "<what you need>"` first, then `rg` if it returns nothing.
 - Use the project's package manager (`bun`/`bunx` in Bun projects).
 - Check UI and flows with `agent-browser`, at phone and desktop widths. Look at the screenshots and fix what you see before you call it done.

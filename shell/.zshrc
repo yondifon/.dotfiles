@@ -184,3 +184,9 @@ export PATH="/Users/malico/Library/Application Support/Herd/bin":$PATH
 
 # Keep dotfiles scripts ahead of installers that prepend to PATH (bin/agy wraps ~/.local/bin/agy).
 export PATH="$HOME/.dotfiles/bin:$PATH"
+
+
+# Herd injected PHP 8.6 configuration.
+export HERD_PHP_86_INI_SCAN_DIR="/Users/malico/Library/Application Support/Herd/config/php/86"
+
+. "$HOME/.config/laravel-cli/env.sh"

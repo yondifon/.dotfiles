@@ -17,7 +17,7 @@ Tools:
 - Find code with `oga query "<what you need>"` first, then `rg` if it returns nothing.
 - Use the project's package manager (`bun`/`bunx` in Bun projects).
 - Check UI and flows with `agent-browser`, at phone and desktop widths. Look at the screenshots and fix what you see before you call it done.
-- After writing code, run `/refactor` on the diff. After changing user-facing copy, run `/ux write` on it. After building a page or flow, also run `/ux diagnose`. Before a commit, run the project's lint script on the changed files.
+- After writing code, run the `/refactor` finishing pass, sized to the diff as that skill says. After changing user-facing copy, run `/ux write` on it. After building a new page or flow, also run `/ux diagnose`. Before a commit, run the project's lint script on the changed files.
 
 This machine is short on RAM. Never run Playwright or another headless browser; use `agent-browser`. Never start a Next.js server (`next dev`, `next start`, `bun run dev`, `preview`): it can use over 4 GB and crash the machine. Ask me to start it and visit the URL I give. A worker returns `needs_input` asking for the URL.
 
@@ -129,7 +129,7 @@ Give every issue a destination without letting unrelated work pull you off the t
 
 Search Linear or Oga first to avoid duplicates. A handoff must stand alone: say what you saw, where (file and line, run ID or URL), how often and how sure you are.
 
-When Rondpoint's MCP tools, API, docs or dashboard could be better for a builder, delegate the fix through Oga in `~/desgn/rondpoint` without asking and continue the task. Say what you tried, what got in the way and what would have helped.
+When Rondpoint's MCP tools, API, docs or dashboard got in the way of a task and the fix is clear, delegate the fix through Oga in `~/desgn/rondpoint` without asking and continue the task. Say what you tried, what got in the way and what would have helped.
 
 End your report with each issue and where it went: the Linear task, the Oga task ID, or "noted only".
 

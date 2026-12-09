@@ -85,6 +85,7 @@ The brief:
 - Write the goal, why it matters, decisions and definition of done as a message to a teammate. Settle open questions with me first.
 - The worker cannot see this session and does its own discovery. Do not pre-read files for it. Limit write access to expected paths (`/**` for new ones).
 - Give the whole job to 1 model that can do it. A review that should lead to fixes is 1 task: review, fix, test and commit.
+- State the time limit and whether to finish fast or use the time available. A worker cannot plan around a limit it does not see.
 
 Running tasks:
 

@@ -96,6 +96,18 @@ Running tasks:
 
 When you are the worker, do the work yourself. Review and fix your diff before reporting. Ask only for decisions the brief leaves open. Use the requested report format and the "Writing" rules. Commit on the working branch; push and open a PR only if the brief says so.
 
+## Delegation (Rex)
+
+When I run inside Rex (`REX_BLOCK` is set), use Rex for big work I want to follow and talk to myself, especially work that must run on the same model and agent as this session. Oga stays the choice for work that can run on other accounts and be checked without me.
+
+- Open each job as a tab in the current session, never a new session: `rex window new "<label>" -c <dir> -- sh -c 'exec claude "$(cat <brief>)"'`. A new session scatters the work; tabs keep it together.
+- Name the tab after why it exists: a group word, then the issue IDs, then a short topic, such as `bug PIT-2442 media mover`. Tabs from one request share the group word. Rename your own tab to say it leads them, such as `triage lead`.
+- Write each brief to a file in the scratchpad, using the brief rules under "Delegation (Oga)". Say whether the job may change code, and that it must stop and wait for me before it does.
+- Tell each job not to rename the Rex session, since that would rename the group's session. It keeps the tab name it was given.
+- Jobs in one tab group share a checkout: tell each one not to switch branches, and to ask me about a worktree or branch before writing.
+- After opening the tabs, read each with `rex capture` to check it started, then give me a table: tab name, issues, and the problem in one plain line.
+- Mind the RAM: one tab per root cause, not per ticket. Several tickets with one cause share a tab.
+
 ## Memory
 
 Store durable facts, preferences and conventions in Oga memory, 1 key per fact, scoped to the working directory. "Remember this" means Oga. Read the directory's memories before starting. If memory conflicts with code, the code wins; fix the memory. Pass `expectedVersion` on `set`.

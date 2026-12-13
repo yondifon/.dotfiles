@@ -12,6 +12,7 @@
 - Find code with `oga query "<what you need>"` first, then `rg` if it returns nothing.
 - Use the project's package manager (`bun`/`bunx` in Bun projects).
 - Check UI and flows with `agent-browser` at phone and desktop widths, and fix what the screenshots show before calling it done.
+- Give each business decision a name. When a guard mixes rules, compares several fields or nests an exception, split it into named checks and early returns. Put equality checks on the type that owns the values. Keep one comparison per line and preserve the order of reads and writes. Apply this even to small diffs.
 - After writing code, run the `/refactor` finishing pass, sized to the diff as that skill says. After changing user-facing copy, run `/ux write` on it; after building a new page or flow, also `/ux diagnose`. Before a commit, run the project's lint script on the changed files.
 
 This machine is short on RAM. Never run Playwright or another headless browser; use `agent-browser`. Never start a Next.js server (`next dev`, `next start`, `bun run dev`, `preview`): it can use over 4 GB and crash the machine. Ask me to start it and visit the URL I give; a worker returns `needs_input` asking for the URL.

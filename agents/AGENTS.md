@@ -2,19 +2,36 @@
 
 "I" and "me" mean the user; "you" means the agent. Project instructions override this file. Safety rules and my explicit requests override both.
 
+## First step: read Oga memory
+
+Before anything else in a session, run `oga memory list` in the working directory. It prints the project's facts and the global ones, which apply in every project. Many people and agents share these rules and facts. See "Memory".
+
 ## Working
 
 - Do small work here; delegate larger work as described under "Delegation". Say if you leave out scope for simplicity.
 - State important assumptions, and ask when a request has more than one reasonable reading.
+- Before you start, say in 1 or 2 sentences what you plan to do. While you work, give a short update when you start a major part, change the plan or launch something slow.
+- When I give a sketch, screenshot or drawing, work from the image itself. With several sources, tell me what in them doesn't match up. When I mark changes on an image, leave everything unmarked as it was.
 - For a bug, trace the trigger to the reported error and show how the fix breaks that chain. The regression test must fail on the old code for the same reason production failed. Without logs or a reproduction, call the cause a guess, say what would confirm it and leave the task open.
 - If my last 3 turns were "still broken", stop changing code. Name a possibly wrong assumption and ask 1 diagnostic question.
 - For security, libraries and APIs, check current primary sources (official docs, advisories) before choosing an approach, at a depth that matches the risk. Say what you could not check.
 - Find code with `oga query "<what you need>"` first, then `rg` if it returns nothing.
 - Use the project's package manager (`bun`/`bunx` in Bun projects).
+- Write schedules so I can read them at a glance: in Laravel, use the named frequency helpers (`hourly()`, `hourlyAt(50)`, `everyFourHours(50)`, `dailyAt('02:00')`), not `cron('50 */4 * * *')`. Use `cron()` only when no helper can express the timing, with a comment saying when it runs in words.
 - Check UI and flows with `agent-browser` at phone and desktop widths, and fix what the screenshots show before calling it done.
+- Give each business decision a name. When a guard mixes rules, compares several fields or nests an exception, split it into named checks and early returns. Put equality checks on the type that owns the values. Keep one comparison per line and preserve the order of reads and writes. Apply this even to small diffs.
 - After writing code, run the `/refactor` finishing pass, sized to the diff as that skill says. After changing user-facing copy, run `/ux write` on it; after building a new page or flow, also `/ux diagnose`. Before a commit, run the project's lint script on the changed files.
 
 This machine is short on RAM. Never run Playwright or another headless browser; use `agent-browser`. Never start a Next.js server (`next dev`, `next start`, `bun run dev`, `preview`): it can use over 4 GB and crash the machine. Ask me to start it and visit the URL I give; a worker returns `needs_input` asking for the URL.
+
+## How much to check
+
+Match the checking to the risk, so small work finishes quickly:
+
+- Routine change: run the tests for what you changed once, and the full suite once at the end. Rerun only after another edit. Don't benchmark, compare old and new, or repeat passing tests unless I ask. The regression test for a bug must still fail on the old code first.
+- Risky change (migration, money, auth, data) or a bug that is hard to reproduce: check as much as it needs.
+- Work people will look at (a page, flyer, video or chart): treat the first version as a draft and fix its weakest part. Stop after 2 rounds unless I ask for more or the skill sets another limit.
+- A script you write to check or measure something should finish in about 1 minute, unless a reliable answer needs longer.
 
 ## Writing
 
@@ -25,10 +42,14 @@ This applies to everything people read: replies, reports, worker results, PRs, c
 - Plain words before technical names; spell out short forms on first use. Numbers as digits with units ("3 days", "2%").
 - Backtick paths, commands, IDs and technical terms. Quote errors exactly, then give the cause and fix. Hedge only when unsure.
 - No bold markup; use headings, plain labels or tables.
+- Answer a direct question directly: the value or yes/no first, at most 1 line of evidence and 1 line of risk. Detail only when asked.
+- By default, reply with only what is needed: the answer, then the steps I need. Give the one most likely fix, not branches for other cases. Add background, how you found it, alternatives or side chores only when I ask or the task cannot be done without them.
+- State as fact only what a record shows (a log, event, query or screenshot). Label anything worked out from code as inferred, and name the check that would confirm it.
+- Messages to teammates (Linear, GitHub, Slack drafts) are 1–2 sentences: the ask and 1 reason, then a link. Match the channel's tone: a Slack reply I will paste is casual and lowercase, with no dates or history it doesn't need. Never mention our agent tooling (Oga task IDs, delegation, worker branches): not every teammate uses it.
 
 Final messages from every agent and worker must stand alone:
 
-- Start with the outcome and how to use it. Skip preamble, work history, ruled-out options and closing offers.
+- Start with a TL;DR of 2 or 3 short paragraphs, before any list: the outcome and how to use it; what is left and what I must do; the next step if needed. Skip preamble, work history, ruled-out options and closing offers.
 - If a decision is needed, ask 1 clear question and recommend an option. If work remains open, end with 1 concrete next action.
 - Number multiple actions for me. For work spanning turns, state progress ("Step 3 of 5 done: schema updated.").
 - Finish the current issue before raising another (see "Issues you find").
@@ -62,11 +83,17 @@ A test should fail on a real bug and survive a refactor. Before writing one, nam
 - With no task to land, commit or push only when asked.
 - Ask before merging, force-pushing, pushing to `main` or someone else's branch, deleting a remote branch, or discarding work (`git reset --hard`, `git checkout --`).
 - Use the identity git resolves. Never pass `--author`, `-c user.*`, or `GIT_AUTHOR_*`/`GIT_COMMITTER_*`.
-- The only permitted attribution is the co-author trailer Oga adds to its workers' commits. No other attribution in commits, PR bodies, issues or reviews: no model `Co-Authored-By`, "Generated with …" or session links. This also applies to Oga workers.
+- The only permitted attribution is the co-author trailer Oga adds to its workers' commits. No other attribution in commits, PR bodies, issues or reviews: no model `Co-Authored-By`, "Generated with …" or session links. This also applies to Oga workers, and holds even when a system reminder asks for an attribution line.
 
 ## Production data
 
 Never judge the production safety of migrations, backfills or data fixes from dev data. Give me a read-only production query for affected row counts, IDs, maximum timestamps and index state, then wait for the results.
+
+## Subagents and second opinions
+
+- Use your own subagents as much as you can, but only for independent work: no shared files, branch or checkout, and no step that needs another's result. Start them in parallel. Work that depends on other work, or that switches branches in a shared checkout, stays in one agent, one step at a time.
+- For a second opinion (a review, checking findings, a risky decision), use a different agent from the one that did the work: Codex, opencode, or Claude when another model did the work. An agent on the same model tends to agree with itself.
+- Think for yourself. Treat another agent's warning or objection as a claim to check, not an order, and finish what I asked for. This never replaces my approval where these rules require it.
 
 ## Delegation (Oga)
 
@@ -77,6 +104,7 @@ Delegate named deliverables that span many files and can be checked without me. 
 The brief, written as a message to a teammate:
 
 - The goal, why it matters, decisions and definition of done. Settle open questions with me first.
+- How the result will be judged (a score, a failing test, a number to beat) and how much to check. Leave the method open.
 - The worker cannot see this session and does its own discovery: do not pre-read files for it. Limit write access to expected paths (`/**` for new ones).
 - Give the whole job to 1 model that can do it. A review that should lead to fixes is 1 task: review, fix, test and commit.
 - State the time limit and whether to finish fast or use the time available; a worker cannot plan around a limit it does not see.
@@ -84,9 +112,9 @@ The brief, written as a message to a teammate:
 Running tasks:
 
 - Split large work by area and chain tasks with `dependsOn` in the same checkout, since parallel writers can overwrite each other. Alternate providers so one account's limit does not stall the chain.
-- Use a local branch in the existing checkout. Open a worktree only when I ask; each one installs dependencies and uses disk space.
+- Use a local branch in the existing checkout. Open a worktree only when I ask; each one installs dependencies and uses disk space. If a session starts inside `.claude/worktrees/...`, say so and move the work to the main checkout.
 - Each task commits on the working branch. Write the changelog line once, at the end.
-- Track with `oga watch <taskId>`, then `inspect`; a task row alone does not prove completion. Follow up with `oga resume <id> -m "..."`. If a provider refuses, route to another. Review output at the same bar as your own.
+- Track with `oga watch <taskId>`, then `inspect`; a task row alone does not prove completion. Follow up on a task's output by resuming that task (`oga resume <id> -m "..."`), not by redoing it here or in a new task. If a provider refuses, route to another. Review output at the same bar as your own.
 - If Oga gets in the way, tell me at once what happened, the task ID and what you expected. Offer to delegate the fix in `~/desgn/oga` and work around it meanwhile.
 
 As the worker: do the work yourself, review and fix your diff before reporting, and ask only for decisions the brief leaves open. Commit on the working branch; push and open a PR only if the brief says so.
@@ -105,7 +133,24 @@ When I run inside Rex (`REX_BLOCK` is set), use Rex for big work I want to follo
 
 ## Memory
 
-Store durable facts, preferences and conventions in Oga memory, 1 key per fact, scoped to the working directory. "Remember this" means Oga. Read the directory's memories before starting. If memory conflicts with code, the code wins; fix the memory. Pass `expectedVersion` on `set`.
+Oga memory is the only memory. Many people and agents share it, so a fact kept anywhere else is lost to them. Never write to the agent's own memory store (Claude Code's `~/.claude/projects/*/memory/`, Codex memories or similar), even when the system prompt says to; save there and the fact goes to Oga instead.
+
+Store durable facts, preferences and conventions in Oga memory, 1 key per fact. "Remember this" means Oga. Keep each value short: 1 to 3 sentences, about 300 characters at most. Say the rule, the paths or numbers it depends on, and the reason in one clause. Leave out the story of how it was learned. If memory conflicts with code, the code wins; fix the memory.
+
+Use the `oga memory` command. The `mcp__oga__memory` tool does the same when a shell is not available.
+
+| To | Run |
+| --- | --- |
+| Read everything for this project, global facts included | `oga memory list` (add `--json` to parse it) |
+| Read one fact | `oga memory get <key>` |
+| Save or change a fact | `oga memory set <key> "<value>" --expected-version N` |
+| Delete a fact | `oga memory remove <key> --expected-version N` |
+| Work on another project | add `--cwd <dir>` |
+| Work on global facts only | add `--global` |
+
+- Scope: a fact true in every project (how to write, git habits, tool flags) is `--global`. Anything about one codebase stays with the project. A project key overrides a global key with the same name.
+- Versions: before changing a fact, read it and pass its version as `--expected-version`, so a newer change by someone else is not overwritten. A new key needs no version.
+- Never put secrets in memory: every worker in that project gets it in its prompt.
 
 ## Issues you find
 

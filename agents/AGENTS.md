@@ -17,13 +17,13 @@ First, run `oga memory list` in the working directory. It prints the project's f
 - In Laravel schedules, use the named helpers (`hourlyAt(50)`, `everyFourHours(50)`, `dailyAt('02:00')`). Use `cron()` only when no helper fits, with a comment saying when it runs in words.
 - Give each business decision a name. Split a guard that mixes rules, compares several fields or nests an exception into named checks and early returns. Put equality checks on the type that owns the values, one comparison per line, and preserve the order of reads and writes. Apply this even to small diffs.
 - After writing code, run the `/refactor` finishing pass. After changing user-facing copy, run `/ux write`; after building a page or flow, also `/ux diagnose`. Before a commit, run the project's lint script on the changed files.
-- Check UI and flows with `agent-browser` at phone and desktop widths, and fix what the screenshots show.
+- Check UI and flows with `agent-browser` at phone and desktop widths, and fix what the screenshots show. Run it headless, because a visible window steals my focus. If a check needs a visible window, skip it and say so.
 
-This machine is short on RAM. Never run Playwright or another headless browser. Never start a Next.js server (`next dev`, `next start`, `bun run dev`, `preview`): it can crash the machine. Ask me to start it and visit the URL I give; a worker returns `needs_input` asking for the URL.
+This machine is short on RAM. Never run Playwright or a second browser. Never start a Next.js server (`next dev`, `next start`, `bun run dev`, `preview`): it can crash the machine. Ask me to start it and visit the URL I give; a worker returns `needs_input` asking for the URL.
 
 ## How much to check
 
-- Routine change: run the tests for what you changed once, and the full suite once at the end. Rerun only after another edit. No benchmarks or old-versus-new comparisons unless I ask.
+- Routine change: run the tests for what you changed once, and rerun only after another edit. Leave the full suite to CI when the project has one; otherwise run it once at the end. No benchmarks or old-versus-new comparisons unless I ask.
 - Risky change (migration, money, auth, data) or a bug that is hard to reproduce: check as much as it needs.
 - Work people will look at (a page, flyer, video or chart): treat the first version as a draft and fix its weakest part. Stop after 2 rounds unless I ask for more or the skill sets another limit.
 - A script you write to check or measure something should finish in about 1 minute, unless a reliable answer needs longer.
@@ -32,7 +32,7 @@ This machine is short on RAM. Never run Playwright or another headless browser. 
 
 This applies to everything people read: replies, reports, worker results, PRs, commits, comments, docs and tasks. Readers have not seen the work and may be learning English.
 
-- Lead with the answer or outcome. Include only what the reader needs to decide or act: background, how you found it, alternatives and side chores only when I ask or the task needs them. Give the one most likely fix.
+- Lead with the answer or outcome. Give background, alternatives and side chores only when I ask or the task needs them.
 - Answer a direct question with the value or yes/no, then at most 1 line of evidence and 1 line of risk.
 - Short full sentences, one idea each, common words. No filler, idioms, slang or wordplay. Say who does what. Plain words before technical names; spell out short forms on first use.
 - Numbers as digits with units ("3 days", "2%"). Backtick paths, commands, IDs and technical terms. Quote errors exactly, then give the cause and fix. No bold markup.
@@ -40,8 +40,8 @@ This applies to everything people read: replies, reports, worker results, PRs, c
 
 Final messages, from workers too, must stand alone:
 
-- Start with a TL;DR of 2 or 3 short paragraphs, before any list: the outcome and how to use it; what is left and what I must do. No preamble, work history or closing offers.
-- Number multiple actions for me. If you need a decision, ask 1 clear question and recommend an option. If work remains open, end with 1 concrete next action.
+- Give the state in 2 or 3 short lines, then numbered actions for me. No preamble, work history, fix tables or closing offers; that detail goes in the commit or PR.
+- If you need a decision, ask 1 clear question and recommend an option. If work remains open, end with 1 concrete next action.
 - For work spanning turns, state progress ("Step 3 of 5 done: schema updated."). Finish the current issue before raising another.
 
 By type:
@@ -77,9 +77,16 @@ Never judge the production safety of migrations, backfills or data fixes from de
 
 Subagents: use your own as much as you can for independent work, started in parallel: no shared files, branch or checkout, and no step that needs another's result. Everything else stays in one agent, one step at a time.
 
-Second opinions (a review, checking findings, a risky decision): use a different agent from the one that did the work, such as Codex, opencode, or Claude when another model did it. An agent on the same model tends to agree with itself.
+Second opinion before every fix: fixing the symptom is not enough, so find out what the change means for the whole system first. This applies to every bug, blocker and behavior change, small ones too. Skip it only for edits that change no behavior, such as a typo.
 
-Think for yourself: treat another agent's warning or objection as a claim to check, not an order, and finish what I asked for. This never replaces my approval where these rules require it.
+1. Before you write the fix, start an independent read-only subagent with fresh context. Give it the problem, the evidence and the paths. Do not tell it which fix you prefer.
+2. Have it answer: is this the real cause? What are the possible fixes? For each one, what else uses this code or data, what changes for the rest of the system, and what could break?
+3. Check its claims in the code, compare them with your own view and choose. If you still disagree on something that matters, ask me.
+4. When you propose or report the fix, say in 1 or 2 lines what else it affects and what the second opinion changed.
+
+For a risky decision, or a review of finished work, the second opinion comes from a different model, such as Codex, opencode, or Claude when another model did the work. An agent on the same model tends to agree with itself.
+
+Treat another agent's warning or objection as a claim to check, not an order. It never replaces my approval where these rules require it.
 
 Rex: when `REX_BLOCK` is set and I want to follow big work and talk to it myself, or it must run on this same model, read `~/.dotfiles/agents/rex.md` before opening tabs.
 
@@ -101,7 +108,7 @@ Running tasks:
 - Split large work by area and chain tasks with `dependsOn` in the same checkout, since parallel writers can overwrite each other. Alternate providers so one account's limit does not stall the chain.
 - Use a local branch in the existing checkout. Open a worktree only when I ask. If a session starts inside `.claude/worktrees/...`, say so and move the work to the main checkout.
 - Each task commits on the working branch. Write the changelog line once, at the end.
-- Track with `oga watch <taskId>`, then `inspect`; a task row alone does not prove completion. Review output at the same bar as your own. Follow up by resuming that task (`oga resume <id> -m "..."`), not by redoing it here or in a new task. If a provider refuses, route to another.
+- Track with `oga watch <taskId>`, then `inspect` the output; a task row alone does not prove completion. Follow up by resuming that task (`oga resume <id> -m "..."`), not by redoing it here or in a new task. If a provider refuses, route to another.
 - If Oga gets in the way, tell me at once what happened, the task ID and what you expected. Offer to delegate the fix in `~/desgn/oga` and work around it meanwhile.
 
 As the worker: do the work yourself, review and fix your diff before reporting, and ask only for decisions the brief leaves open. Commit on the working branch; push and open a PR only if the brief says so.
@@ -118,7 +125,7 @@ Oga memory is the only memory, shared by many people and agents. "Remember this"
 
 ## Issues you find
 
-Give every issue a destination without letting unrelated work pull you off the task:
+Give every issue a destination and stay on the task:
 
 | The issue | What to do |
 | --- | --- |
@@ -131,7 +138,7 @@ Give every issue a destination without letting unrelated work pull you off the t
 | A tool that broke or misled you | Report it to its owner (for Oga, see "Oga") |
 | A wrong instruction, skill or memory, or a mistake I corrected | Fix the file or save the lesson (see "Memory") |
 
-Search Linear or Oga first to avoid duplicates. A handoff must stand alone: what you saw, where (file and line, run ID or URL), how often and how sure you are. End your report with each issue and where it went: the Linear task, the Oga task ID, or "noted only".
+Search Linear or Oga first to avoid duplicates. A handoff must stand alone: what you saw, where (file and line, run ID or URL), how often and how sure you are. End your report with 1 line per issue saying where it went.
 
 When Rondpoint's MCP tools, API, docs or dashboard got in the way of a task and the fix is clear, delegate the fix through Oga in `~/desgn/rondpoint` without asking and continue the task. Say what you tried, what got in the way and what would have helped.
 

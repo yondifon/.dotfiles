@@ -61,6 +61,7 @@ ln -s $HOME/.dotfiles/gh $HOME/.config/gh
 
 # Claude configuration
 echo 'Linking Claude configuration...'
+mkdir -p $HOME/.dotfiles/claude
 rm -rf $HOME/.claude
 ln -s $HOME/.dotfiles/claude $HOME/.claude
 
@@ -111,6 +112,7 @@ fi
 
 # Opencode configuration
 echo 'Linking Opencode configuration...'
+mkdir -p $HOME/.dotfiles/opencode
 rm -rf $HOME/.config/opencode
 ln -s $HOME/.dotfiles/opencode $HOME/.config/opencode
 ln -sfn $HOME/.dotfiles/agents/AGENTS.md $HOME/.config/opencode/AGENTS.md
@@ -124,6 +126,21 @@ mkdir -p "$HOME/.agents/skills"
 echo 'Linking Claude skills...'
 rm -rf "$HOME/.dotfiles/claude/skills"
 ln -sfn "$HOME/.agents/skills" "$HOME/.dotfiles/claude/skills"
+
+# Subagents: Claude reads the shared files through a link; OpenCode and Codex get built copies
+echo 'Linking subagents...'
+for profile in "$HOME/.dotfiles/claude" "$HOME/.claude-work" "$HOME/.claude-me" "$HOME/.claude-ds"; do
+    if [ -d "$profile/agents" ] && [ ! -L "$profile/agents" ]; then
+        echo "Skipped $profile/agents: it is a real folder, not a link"
+        continue
+    fi
+    ln -sfn "$HOME/.dotfiles/agents/subagents" "$profile/agents"
+done
+if command -v bun >/dev/null; then
+    "$HOME/.dotfiles/bin/sync-subagents"
+else
+    echo "Skipped the OpenCode and Codex subagents: bun is not installed yet"
+fi
 
 # Tmux configuration
 echo 'Linking tmux configuration...'

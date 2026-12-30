@@ -77,9 +77,23 @@ Never judge the production safety of migrations, backfills or data fixes from de
 
 Subagents: use your own as much as you can for independent work, started in parallel: no shared files, branch or checkout, and no step that needs another's result. Everything else stays in one agent, one step at a time.
 
+Named agents, in `~/.dotfiles/agents/subagents/`. When one fits a job you hand to a subagent, start it instead of a general one, without asking me:
+
+| Agent | Use it |
+| --- | --- |
+| `second-opinion` | Before every fix, as described below |
+| `frontend-engineer` | A new page, component or flow: it researches other products first, then builds |
+| `backend-engineer` | APIs, jobs, schema changes, integrations, slow queries |
+| `reviewer` | A first check after a feature or fix that spans several files, before the PR. It does not replace the review by a different model described below |
+| `security-reviewer` | A change to login, permissions, money, uploads or webhooks |
+| `docs-researcher` | A question about how a library, API or version behaves |
+| `verifier` | Named tests, logs or 1 browser flow; only 1 at a time |
+
+For a feature with both sides, run `backend-engineer` first and give its contract to `frontend-engineer`. The engineers do not commit: read their diff, then land it yourself. After you edit an agent file, run `~/.dotfiles/bin/sync-subagents`.
+
 Second opinion before every fix: fixing the symptom is not enough, so find out what the change means for the whole system first. This applies to every bug, blocker and behavior change, small ones too. Skip it only for edits that change no behavior, such as a typo.
 
-1. Before you write the fix, start an independent read-only subagent with fresh context. Give it the problem, the evidence and the paths. Do not tell it which fix you prefer.
+1. Before you write the fix, start `second-opinion`, or another read-only subagent with fresh context if it is not available. Give it the problem, the evidence and the paths. Do not tell it which fix you prefer.
 2. Have it answer: is this the real cause? What are the possible fixes? For each one, what else uses this code or data, what changes for the rest of the system, and what could break?
 3. Check its claims in the code, compare them with your own view and choose. If you still disagree on something that matters, ask me.
 4. When you propose or report the fix, say in 1 or 2 lines what else it affects and what the second opinion changed.

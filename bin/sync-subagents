@@ -1,0 +1,67 @@
+#!/usr/bin/env bun
+// Builds the OpenCode and Codex versions of agents/subagents/*.md, which are in Claude Code's format.
+// They can't be links: OpenCode drops a file with a Claude model name, and Codex reads only real TOML files.
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
+
+const source = join(import.meta.dir, "../agents/subagents");
+const MARK = "# Built by sync-subagents. Edit ~/.dotfiles/agents/subagents instead.";
+const CODEX_MODELS: Record<string, string> = { sonnet: "gpt-6-luna" };
+
+type Agent = {
+  name: string;
+  description: string;
+  tools?: string;
+  model?: string;
+  effort?: string;
+  prompt: string;
+};
+
+function read(file: string): Agent {
+  const match = readFileSync(join(source, file), "utf8").match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!match) throw new Error(`${file}: no frontmatter`);
+  const agent = { ...(Bun.YAML.parse(match[1]) as Omit<Agent, "prompt">), prompt: match[2].trim() };
+  if (!agent.name || !agent.description) throw new Error(`${file}: needs a name and a description`);
+  if (agent.model && !CODEX_MODELS[agent.model]) throw new Error(`${file}: no Codex model for ${agent.model}`);
+  return agent;
+}
+
+function forOpenCode({ name, description, tools, prompt }: Agent): string {
+  const allowed = tools?.split(",").map((tool) => tool.trim());
+  const denied = ["subagent"];
+  if (allowed && !allowed.includes("Edit")) denied.push("edit");
+  if (allowed && !allowed.includes("Bash")) denied.push("shell");
+  const rules = denied.map((action) => `  - { action: ${action}, resource: "*", effect: deny }`);
+  return ["---", MARK, `name: ${name}`, `description: ${JSON.stringify(description)}`, "mode: subagent", "permissions:", ...rules, "---", "", prompt, ""].join("\n");
+}
+
+function forCodex({ name, description, model, effort, prompt }: Agent): string {
+  // JSON strings are valid TOML basic strings.
+  const lines = [MARK, `name = ${JSON.stringify(name)}`, `description = ${JSON.stringify(description)}`];
+  if (model) lines.push(`model = ${JSON.stringify(CODEX_MODELS[model])}`);
+  if (effort) lines.push(`model_reasoning_effort = ${JSON.stringify(effort)}`);
+  return [...lines, `developer_instructions = ${JSON.stringify(prompt)}`, ""].join("\n");
+}
+
+function write(folder: string, extension: string, build: (agent: Agent) => string) {
+  mkdirSync(folder, { recursive: true });
+  const isOurs = (file: string) => readFileSync(join(folder, file), "utf8").includes(MARK);
+  const existing = readdirSync(folder).filter((file) => file.endsWith(extension));
+  const wanted = new Set(agents.map((agent) => agent.name + extension));
+
+  for (const file of existing) if (!wanted.has(file) && isOurs(file)) rmSync(join(folder, file));
+  for (const agent of agents) {
+    const file = agent.name + extension;
+    if (existing.includes(file) && !isOurs(file)) {
+      console.warn(`Skipped ${join(folder, file)}: it was not built by this script`);
+      continue;
+    }
+    writeFileSync(join(folder, file), build(agent));
+  }
+  console.log(`${agents.length} agents checked in ${folder}`);
+}
+
+const agents = readdirSync(source).filter((file) => file.endsWith(".md")).map(read);
+write(join(homedir(), ".config/opencode/agents"), ".md", forOpenCode);
+write(join(homedir(), ".codex/agents"), ".toml", forCodex);

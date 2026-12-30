@@ -125,6 +125,17 @@ echo 'Linking Claude skills...'
 rm -rf "$HOME/.dotfiles/claude/skills"
 ln -sfn "$HOME/.agents/skills" "$HOME/.dotfiles/claude/skills"
 
+# Subagents: Claude reads the shared files through a link; OpenCode and Codex get built copies
+echo 'Linking subagents...'
+for profile in "$HOME/.dotfiles/claude" "$HOME/.claude-work" "$HOME/.claude-me" "$HOME/.claude-ds"; do
+    if [ -d "$profile/agents" ] && [ ! -L "$profile/agents" ]; then
+        echo "Skipped $profile/agents: it is a real folder, not a link"
+        continue
+    fi
+    ln -sfn "$HOME/.dotfiles/agents/subagents" "$profile/agents"
+done
+"$HOME/.dotfiles/bin/sync-subagents"
+
 # Tmux configuration
 echo 'Linking tmux configuration...'
 rm -f $HOME/.tmux.conf

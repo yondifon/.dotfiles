@@ -121,7 +121,7 @@ Give Oga named deliverables that span many files and can be checked without me. 
 The brief, written as a message to a teammate who cannot see this session:
 
 - The goal, why it matters, decisions and definition of done. Settle open questions with me first.
-- How the result will be judged (a score, a failing test, a number to beat) and how much to check. Leave the method and the discovery to the worker; do not pre-read files for it.
+- How the result will be judged (a score, a failing test, a number to beat) and how much to check. Apart from the subagent plan below, leave the method and the discovery to the worker; do not pre-read files for it.
 - How the worker uses subagents: which parts to split off, which named agent does each part, what runs in parallel and what must wait, and what each returns. For example: "Start `docs-researcher` and `second-opinion` together. Then build it yourself. Then run `reviewer` on the diff and fix what it finds." For a job too small to split, say "no subagents".
 - Write access limited to expected paths (`/**` for new ones), the time limit, and whether to finish fast or use the time available.
 - The whole job for 1 model that can do it. A review that should lead to fixes is 1 task: review, fix, test and commit.

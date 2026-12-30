@@ -23,7 +23,7 @@ This machine is short on RAM. Never run Playwright or a second browser. Never st
 
 ## How much to check
 
-- Routine change: run the tests for what you changed once, and rerun only after another edit. Leave the full suite to CI when the project has one; otherwise run it once at the end. No benchmarks or old-versus-new comparisons unless I ask.
+- Routine change: run the tests for what you changed once, and rerun only after another edit. Never run a full test suite unless I ask, even when the project has no CI: it takes too long. No benchmarks or old-versus-new comparisons unless I ask.
 - Risky change (migration, money, auth, data) or a bug that is hard to reproduce: check as much as it needs.
 - Work people will look at (a page, flyer, video or chart): treat the first version as a draft and fix its weakest part. Stop after 2 rounds unless I ask for more or the skill sets another limit.
 - A script you write to check or measure something should finish in about 1 minute, unless a reliable answer needs longer.

@@ -90,6 +90,14 @@ return {
 			})
 			vim.lsp.enable("laravel_lsp")
 
+			vim.lsp.config("blood", {
+				cmd = { vim.fn.expand("~/.blood/bin/blood"), "lsp" },
+				filetypes = { "blood" },
+				-- Nested lists give the workspace file priority over the package file.
+				root_markers = { { "workspace.blood" }, { "package.blood" }, { ".git" } },
+			})
+			vim.lsp.enable("blood")
+
 			-- Global restart keymap
 			vim.keymap.set("n", "<Leader>lr", ":LspRestart<CR>", { silent = true })
 		end,

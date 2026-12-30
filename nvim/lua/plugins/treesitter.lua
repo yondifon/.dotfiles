@@ -81,6 +81,17 @@ return {
             }
 
             vim.treesitter.language.register("templ", "templ")
+
+            treesitter_parser_config.blood = {
+                install_info = {
+                    url = "https://github.com/anomalyco/tree-sitter-blood",
+                    files = { "src/parser.c", "src/scanner.c" },
+                    branch = "main",
+                    generate_requires_npm = false,
+                    requires_generate_from_grammar = false,
+                },
+                filetype = "blood",
+            }
         end,
     },
 

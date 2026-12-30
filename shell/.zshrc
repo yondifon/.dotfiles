@@ -182,6 +182,9 @@ export PATH="$HOME/.herd-php-dev/bin:$PATH"
 # Herd injected PHP binary.
 export PATH="/Users/malico/Library/Application Support/Herd/bin":$PATH
 
+# Blood
+export PATH="$HOME/.blood/bin:$PATH"
+
 # Keep dotfiles scripts ahead of installers that prepend to PATH (bin/agy wraps ~/.local/bin/agy).
 export PATH="$HOME/.dotfiles/bin:$PATH"
 

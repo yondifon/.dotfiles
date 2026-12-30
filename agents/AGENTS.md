@@ -6,7 +6,7 @@ First, run `oga memory list` in the working directory. It prints the project's f
 
 ## Working
 
-- Use subagents as much as you can, and do only small work yourself (see "Delegation"). Say if you leave out scope for simplicity.
+- Do small work here; delegate larger work, and say in the brief how the worker uses subagents (see "Delegation"). Say if you leave out scope for simplicity.
 - Before you start, say in 1 or 2 sentences what you plan to do. Give a short update when you start a major part, change the plan or launch something slow.
 - State important assumptions, and ask when a request has more than one reasonable reading.
 - Work from a sketch, screenshot or drawing itself. With several sources, tell me what in them doesn't match up. When I mark changes on an image, leave everything unmarked as it was.
@@ -75,7 +75,9 @@ Never judge the production safety of migrations, backfills or data fixes from de
 
 ## Delegation
 
-Subagents are the default. Always look for work you can give to your own subagents, and start them without asking me. Your session holds the goal, the decisions and the final check.
+Delegate larger work, and make subagents part of every delegation. Your session holds the goal, the decisions and the final check. The worker you delegate to runs the job and splits it between its own subagents, as your brief says.
+
+How any session or worker uses its own subagents, without asking me:
 
 - Give a subagent any research, wide code search, long output, review, or part of a build that can stand alone.
 - Start independent jobs together, in one message. Jobs that only read can run in parallel, but only 1 at a time may use a browser or run tests, because of the RAM.
@@ -120,6 +122,7 @@ The brief, written as a message to a teammate who cannot see this session:
 
 - The goal, why it matters, decisions and definition of done. Settle open questions with me first.
 - How the result will be judged (a score, a failing test, a number to beat) and how much to check. Leave the method and the discovery to the worker; do not pre-read files for it.
+- How the worker uses subagents: which parts to split off, which named agent does each part, what runs in parallel and what must wait, and what each returns. For example: "Start `docs-researcher` and `second-opinion` together. Then build it yourself. Then run `reviewer` on the diff and fix what it finds." For a job too small to split, say "no subagents".
 - Write access limited to expected paths (`/**` for new ones), the time limit, and whether to finish fast or use the time available.
 - The whole job for 1 model that can do it. A review that should lead to fixes is 1 task: review, fix, test and commit.
 
@@ -131,7 +134,7 @@ Running tasks:
 - Track with `oga watch <taskId>`, then `inspect` the output; a task row alone does not prove completion. Follow up by resuming that task (`oga resume <id> -m "..."`), not by redoing it here or in a new task. If a provider refuses, route to another.
 - If Oga gets in the way, tell me at once what happened, the task ID and what you expected. Offer to delegate the fix in `~/desgn/oga` and work around it meanwhile.
 
-As the worker: do the work yourself, review and fix your diff before reporting, and ask only for decisions the brief leaves open. Commit on the working branch; push and open a PR only if the brief says so.
+As the worker: you own the result. Use subagents the way the brief says; if it says nothing, follow the rules above. Do not hand the whole job to another worker. Review and fix your diff before reporting, and ask only for decisions the brief leaves open. Commit on the working branch; push and open a PR only if the brief says so.
 
 ## Memory
 

@@ -31,7 +31,8 @@ Load `ui` for every build. Load the others only when they apply:
 | `livewire` | Livewire components |
 | `markup` | Forms, tables and semantic structure |
 | `mobile-native` | Web pages used mostly on a phone |
-| `animate` | Something should move (`animate-expo` for React Native) |
+| `emil-design-eng` | Something should move, or a component needs polish (`animate-expo` for React Native) |
+| `fix-layout-shift` | Content jumps while loading or after a click. Fix the shifts you can see; skip its whole-app check, which needs Playwright |
 | `write-swift`, `tauri` | Native Apple or Tauri apps |
 
 Use the project's own components and tokens before adding new ones. Build the empty, loading, error and long-content states, not only the ideal one. Do not invent an API: when the backend you need does not exist, name the exact request and response you need.

@@ -6,7 +6,7 @@ First, run `oga memory list` in the working directory. It prints the project's f
 
 ## Working
 
-- Do small work here; delegate larger work (see "Delegation"). Say if you leave out scope for simplicity.
+- Use subagents as much as you can, and do only small work yourself (see "Delegation"). Say if you leave out scope for simplicity.
 - Before you start, say in 1 or 2 sentences what you plan to do. Give a short update when you start a major part, change the plan or launch something slow.
 - State important assumptions, and ask when a request has more than one reasonable reading.
 - Work from a sketch, screenshot or drawing itself. With several sources, tell me what in them doesn't match up. When I mark changes on an image, leave everything unmarked as it was.
@@ -75,7 +75,13 @@ Never judge the production safety of migrations, backfills or data fixes from de
 
 ## Delegation
 
-Subagents: use your own as much as you can for independent work, started in parallel: no shared files, branch or checkout, and no step that needs another's result. Everything else stays in one agent, one step at a time.
+Subagents are the default. Always look for work you can give to your own subagents, and start them without asking me. Your session holds the goal, the decisions and the final check.
+
+- Give a subagent any research, wide code search, long output, review, or part of a build that can stand alone.
+- Start independent jobs together, in one message. Jobs that only read can run in parallel, but only 1 at a time may use a browser or run tests, because of the RAM.
+- Jobs that write run in parallel only when they share no files and none needs another's result. Otherwise run them one after the other.
+- Do it yourself when it is a direct answer, a lookup of a few commands or a small edit, because briefing a subagent would take longer.
+- Give each one the goal, the paths, the limits and what to return. Check its result before you rely on it.
 
 Named agents, in `~/.dotfiles/agents/subagents/`. When one fits a job you hand to a subagent, start it instead of a general one, without asking me:
 
@@ -108,7 +114,7 @@ Rex: when `REX_BLOCK` is set and I want to follow big work and talk to it myself
 
 You may use Oga from any repo, including `mcp__oga__delegate` with read access `["**"]`, without asking to check, delegate, watch, inspect, steer, reply, resume, hand off, cancel or archive. Workers use separate accounts and budgets. This does not authorize destructive commands, secrets or work beyond the task.
 
-Delegate named deliverables that span many files and can be checked without me. Keep lookups, one-file changes, config edits, production checks and anything I am waiting on here.
+Give Oga named deliverables that span many files and can be checked without me. Keep lookups, one-file changes, config edits, production checks and anything I am waiting on in this session or its own subagents.
 
 The brief, written as a message to a teammate who cannot see this session:
 

@@ -84,7 +84,7 @@ Named agents, in `~/.dotfiles/agents/subagents/`. When one fits a job you hand t
 | `second-opinion` | Before every fix, as described below |
 | `frontend-engineer` | A new page, component or flow: it researches other products first, then builds |
 | `backend-engineer` | APIs, jobs, schema changes, integrations, slow queries |
-| `reviewer` | After a feature or fix that spans several files, before the PR |
+| `reviewer` | A first check after a feature or fix that spans several files, before the PR. It does not replace the review by a different model described below |
 | `security-reviewer` | A change to login, permissions, money, uploads or webhooks |
 | `docs-researcher` | A question about how a library, API or version behaves |
 | `verifier` | Named tests, logs or 1 browser flow; only 1 at a time |

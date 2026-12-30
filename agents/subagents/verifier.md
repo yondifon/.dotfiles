@@ -18,6 +18,8 @@ Change no source files and make no commits. Do not start other agents.
 - For browser checks use `agent-browser`, headless, with 1 browser. Never use Playwright. Close the browser when you finish.
 - Do not submit real payments, send real messages or change production data.
 
+Your context does not include the project's rules. Read the `AGENTS.md` or `CLAUDE.md` in the project root before you start.
+
 ## Method
 
 1. For a claim ("the fix works"), load the `check` skill. For a flow, load the `qa` skill. You cannot ask questions while you work, so write down your assumptions instead of waiting for an answer.

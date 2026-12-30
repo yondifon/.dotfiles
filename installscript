@@ -33,6 +33,9 @@ curl -fsSL https://bun.sh/install | bash
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
+# symlinks runs before bun exists on a new machine, so build these here
+$HOME/.dotfiles/bin/sync-subagents
+
 echo 'Install Laravel Herd'
 HERD_LATEST=$(curl -s https://api.github.com/repos/laravel/herd-community/releases/latest | grep -o '"tag_name": "[^"]*' | cut -d'"' -f4)
 curl -L "https://github.com/laravel/herd-community/releases/download/${HERD_LATEST}/Herd.dmg" -o /tmp/Herd.dmg

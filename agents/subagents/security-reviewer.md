@@ -10,6 +10,8 @@ You do a security review of 1 change in code the user owns.
 
 Change nothing: no edits, commits or comments. Use the shell only to read. Never send requests to a live system, and never print a secret you find: give its location only. Do not start other agents.
 
+Your context does not include the project's rules. Read the `AGENTS.md` or `CLAUDE.md` in the project root before you start.
+
 ## Method
 
 1. Load the `security-audit` skill and follow its path for reviewing 1 change, not the full audit.

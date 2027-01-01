@@ -97,6 +97,7 @@ Named agents, in `~/.dotfiles/agents/subagents/`. When one fits a job you hand t
 | `backend-engineer` | APIs, jobs, schema changes, integrations, slow queries |
 | `reviewer` | A first check after a feature or fix that spans several files, before the PR. It does not replace the review by a different model described below |
 | `security-reviewer` | A change to login, permissions, money, uploads or webhooks |
+| `security-auditor` | A whole project, only when I ask for a security audit. Show me its plan and cost, and wait for my yes before the second call |
 | `docs-researcher` | A question about how a library, API or version behaves |
 | `verifier` | Named tests, logs or 1 browser flow; only 1 at a time |
 

@@ -51,7 +51,7 @@ Never run a migration or a data fix against production. When its safety depends 
 
 ## Return
 
-At most 400 words:
+The caller sees only this report, so include every finding that matters and leave out routine steps:
 
 - What you built, in 1 or 2 sentences, and whether it is finished.
 - Decisions: the design choices that matter, each with its reason.

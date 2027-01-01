@@ -13,6 +13,7 @@ type Agent = {
   name: string;
   description: string;
   tools?: string;
+  disallowedTools?: string;
   model?: string;
   effort?: string;
   prompt: string;
@@ -27,11 +28,22 @@ function read(file: string): Agent {
   return agent;
 }
 
-function forOpenCode({ name, description, tools, prompt }: Agent): string {
-  const allowed = tools?.split(",").map((tool) => tool.trim());
-  const denied = ["subagent"];
-  if (allowed && !allowed.includes("Edit")) denied.push("edit");
-  if (allowed && !allowed.includes("Bash")) denied.push("shell");
+const list = (tools?: string) => tools?.split(",").map((tool) => tool.trim());
+
+function deniedInOpenCode({ tools, disallowedTools }: Agent): string[] {
+  const allowed = list(tools);
+  const blocked = list(disallowedTools) ?? [];
+  const has = (tool: string) => !blocked.includes(tool) && (!allowed || allowed.includes(tool));
+  const denied: string[] = [];
+  if (!has("Agent")) denied.push("subagent");
+  if (!has("Edit") && !has("Write")) denied.push("edit");
+  if (!has("Bash")) denied.push("shell");
+  return denied;
+}
+
+function forOpenCode(agent: Agent): string {
+  const { name, description, prompt } = agent;
+  const denied = deniedInOpenCode(agent);
   const rules = denied.map((action) => `  - { action: ${action}, resource: "*", effect: deny }`);
   return ["---", MARK, `name: ${name}`, `description: ${JSON.stringify(description)}`, "mode: subagent", "permissions:", ...rules, "---", "", prompt, ""].join("\n");
 }

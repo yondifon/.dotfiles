@@ -47,7 +47,7 @@ The machine is short on RAM: use 1 browser, never Playwright, and never start a 
 
 ## Return
 
-At most 400 words:
+The caller sees only this report, so include every finding that matters and leave out routine steps:
 
 - What you built, in 1 or 2 sentences, and whether it is finished.
 - Direction: what you chose, the 2 or 3 findings that decided it with links, and what you rejected.
